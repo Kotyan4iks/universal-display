@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AudioWindowsSdkVersion Condition="'$(AudioWindowsSdkVersion)' == ''">10.0.26100.0</AudioWindowsSdkVersion>
+    <AudioNativeDirectory>$(MSBuildProjectDirectory)\$(BaseIntermediateOutputPath)$(Configuration)\audio-native\$(AudioWindowsSdkVersion)</AudioNativeDirectory>
+    <AudioNativeDll>$(AudioNativeDirectory)\UniversalDisplay.Audio.Native.dll</AudioNativeDll>
+    <AudioVsWhere>$(MSBuildProgramFiles32)\Microsoft Visual Studio\Installer\vswhere.exe</AudioVsWhere>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AudioNativeSource Include="Native\Loopback.cpp" />
+    <None Include="$(AudioNativeDll)" Link="UniversalDisplay.Audio.Native.dll"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="BuildAudioNative" BeforeTargets="PrepareForBuild;GetCopyToOutputDirectoryItems"
+          Condition="'$(DesignTimeBuild)' != 'true'"
+          Inputs="$(MSBuildProjectFullPath);@(AudioNativeSource)" Outputs="$(AudioNativeDll)">
+    <Error Condition="'$(OS)' != 'Windows_NT'" Text="Building Windows audio requires a Windows x64 toolchain." />
+    <Exec Condition="'$(AudioVisualStudioPath)' == '' and Exists('$(AudioVsWhere)')"
+          Command="&quot;$(AudioVsWhere)&quot; -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath"
+          ConsoleToMSBuild="true" StandardOutputImportance="Low">
+      <Output TaskParameter="ConsoleOutput" PropertyName="AudioVisualStudioPath" />
+    </Exec>
+    <Error Condition="!Exists('$(AudioVisualStudioPath)\VC\Auxiliary\Build\vcvars64.bat')"
+           Text="Windows audio requires Visual Studio or Build Tools with the MSVC x64 toolset and Windows SDK $(AudioWindowsSdkVersion)." />
+    <MakeDir Directories="$(AudioNativeDirectory)" />
+    <PropertyGroup>
+      <AudioCompileCommand>call "$(AudioVisualStudioPath)\VC\Auxiliary\Build\vcvars64.bat" $(AudioWindowsSdkVersion)
+if errorlevel 1 exit /b 1
+cl.exe /nologo /std:c++20 /utf-8 /permissive- /EHsc /O2 /MT /W4 /WX /LD /DUNICODE /D_UNICODE /DWIN32_LEAN_AND_MEAN /DNOMINMAX @(AudioNativeSource->'"%(FullPath)"', ' ') /link /INCREMENTAL:NO /Brepro /OUT:UniversalDisplay.Audio.Native.build.dll mmdevapi.lib ole32.lib
+if errorlevel 1 exit /b 1</AudioCompileCommand>
+    </PropertyGroup>
+    <Exec Command="$(AudioCompileCommand)" WorkingDirectory="$(AudioNativeDirectory)" />
+    <Move SourceFiles="$(AudioNativeDirectory)\UniversalDisplay.Audio.Native.build.dll" DestinationFiles="$(AudioNativeDll)" />
+  </Target>
+
+  <Target Name="TrackAudioBuildOutputs" BeforeTargets="CoreCompile" DependsOnTargets="BuildAudioNative" Condition="'$(DesignTimeBuild)' != 'true'">
+    <ItemGroup>
+      <FileWrites Include="$(AudioNativeDirectory)\*.obj;$(AudioNativeDirectory)\*.lib;$(AudioNativeDirectory)\*.exp;$(AudioNativeDll)" />
+    </ItemGroup>
+  </Target>
+</Project>

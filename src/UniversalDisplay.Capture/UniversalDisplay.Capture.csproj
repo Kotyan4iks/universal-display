@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <CaptureWindowsSdkVersion Condition="'$(CaptureWindowsSdkVersion)' == ''">10.0.26100.0</CaptureWindowsSdkVersion>
+    <CaptureNativeDirectory>$(MSBuildProjectDirectory)\$(BaseIntermediateOutputPath)$(Configuration)\capture-native\$(CaptureWindowsSdkVersion)</CaptureNativeDirectory>
+    <CaptureNativeDll>$(CaptureNativeDirectory)\UniversalDisplay.Capture.Native.dll</CaptureNativeDll>
+    <CaptureVsWhere>$(MSBuildProgramFiles32)\Microsoft Visual Studio\Installer\vswhere.exe</CaptureVsWhere>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <CaptureNativeSource Include="Native\Capture.cpp;Native\JpegEncoder.cpp" />
+    <CaptureNativeHeader Include="Native\*.h" />
+    <None Include="$(CaptureNativeDll)" Link="UniversalDisplay.Capture.Native.dll"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="BuildCaptureNative" BeforeTargets="PrepareForBuild;GetCopyToOutputDirectoryItems"
+          Condition="'$(DesignTimeBuild)' != 'true'"
+          Inputs="$(MSBuildProjectFullPath);@(CaptureNativeSource);@(CaptureNativeHeader)" Outputs="$(CaptureNativeDll)">
+    <Error Condition="'$(OS)' != 'Windows_NT'" Text="Building Windows capture requires a Windows x64 toolchain." />
+    <Exec Condition="'$(CaptureVisualStudioPath)' == '' and Exists('$(CaptureVsWhere)')"
+          Command="&quot;$(CaptureVsWhere)&quot; -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath"
+          ConsoleToMSBuild="true" StandardOutputImportance="Low">
+      <Output TaskParameter="ConsoleOutput" PropertyName="CaptureVisualStudioPath" />
+    </Exec>
+    <Error Condition="!Exists('$(CaptureVisualStudioPath)\VC\Auxiliary\Build\vcvars64.bat')"
+           Text="Windows capture requires Visual Studio or Build Tools with the MSVC x64 toolset and Windows SDK $(CaptureWindowsSdkVersion)." />
+    <MakeDir Directories="$(CaptureNativeDirectory)" />
+    <PropertyGroup>
+      <CaptureCompileCommand>call "$(CaptureVisualStudioPath)\VC\Auxiliary\Build\vcvars64.bat" $(CaptureWindowsSdkVersion)
+if errorlevel 1 exit /b 1
+cl.exe /nologo /std:c++20 /utf-8 /permissive- /EHsc /O2 /MT /W4 /WX /LD /DUNICODE /D_UNICODE /DWIN32_LEAN_AND_MEAN /DNOMINMAX @(CaptureNativeSource->'"%(FullPath)"', ' ') /link /INCREMENTAL:NO /Brepro /OUT:UniversalDisplay.Capture.Native.build.dll d3d11.lib dxgi.lib windowscodecs.lib windowsapp.lib user32.lib ole32.lib
+if errorlevel 1 exit /b 1</CaptureCompileCommand>
+    </PropertyGroup>
+    <Exec Command="$(CaptureCompileCommand)" WorkingDirectory="$(CaptureNativeDirectory)" />
+    <Move SourceFiles="$(CaptureNativeDirectory)\UniversalDisplay.Capture.Native.build.dll" DestinationFiles="$(CaptureNativeDll)" />
+  </Target>
+
+  <Target Name="TrackCaptureBuildOutputs" BeforeTargets="CoreCompile" DependsOnTargets="BuildCaptureNative" Condition="'$(DesignTimeBuild)' != 'true'">
+    <ItemGroup>
+      <FileWrites Include="$(CaptureNativeDirectory)\*.obj;$(CaptureNativeDirectory)\*.lib;$(CaptureNativeDirectory)\*.exp;$(CaptureNativeDll)" />
+    </ItemGroup>
+  </Target>
+</Project>

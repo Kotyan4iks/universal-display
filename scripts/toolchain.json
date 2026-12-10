@@ -1,0 +1,114 @@
+[
+  {
+    "component": "Windows",
+    "name": ".NET SDK 10.0.405",
+    "file": "dotnet-sdk-10.0.405-win-x64.zip",
+    "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-win-x64.zip",
+    "algorithm": "SHA512",
+    "hash": "0F6F74B00A3A610520F722AE54EF00FDD5039DF797EAE23F42ED705A0D7D156759CA4AEDBF888F5039D60D75E9A547E330E03E3F73A567A06C519FB09237C282",
+    "target": "dotnet",
+    "archive": true,
+    "probe": "dotnet.exe"
+  },
+  {
+    "component": "Windows",
+    "name": "Codecrete QR Code Generator 3.2.1",
+    "file": "net.codecrete.qrcodegenerator.3.2.1.nupkg",
+    "url": "https://api.nuget.org/v3-flatcontainer/net.codecrete.qrcodegenerator/3.2.1/net.codecrete.qrcodegenerator.3.2.1.nupkg",
+    "algorithm": "SHA512",
+    "hash": "797703FB6457240C0CEEECDF3D1ABE626E5A3700C017550D0A3197D36A02B6DA66791EBABA3CC8DE58B36851E7D957100FBAAF787CE7026EC5BE6E574B06F8F2",
+    "target": "nuget-feed/net.codecrete.qrcodegenerator.3.2.1.nupkg"
+  },
+  {
+    "component": "Windows",
+    "name": ".NET Core runtime 10.0.16 Windows x64",
+    "file": "microsoft.netcore.app.runtime.win-x64.10.0.16.nupkg",
+    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.win-x64/10.0.16/microsoft.netcore.app.runtime.win-x64.10.0.16.nupkg",
+    "algorithm": "SHA512",
+    "hash": "827548A84EFCC434130D8BE0B4F997783DF862F3133AC344DF53059A76130370BE5AD7D6F3D64E75A35A4AC038E2AE5D289C3112DC72D562A0561250985C56F4",
+    "target": "nuget-feed/microsoft.netcore.app.runtime.win-x64.10.0.16.nupkg"
+  },
+  {
+    "component": "Windows",
+    "name": ".NET Desktop runtime 10.0.16 Windows x64",
+    "file": "microsoft.windowsdesktop.app.runtime.win-x64.10.0.16.nupkg",
+    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.windowsdesktop.app.runtime.win-x64/10.0.16/microsoft.windowsdesktop.app.runtime.win-x64.10.0.16.nupkg",
+    "algorithm": "SHA512",
+    "hash": "CA9794A2501CC6ECC2F5BC99EC0AB7BB9FCF91801F29999C177B3FE9AC1BF83EE7DE67CFBEC6392193A89DF1AEF37BD258D5472EB3B515B8F004EB924F67131D",
+    "target": "nuget-feed/microsoft.windowsdesktop.app.runtime.win-x64.10.0.16.nupkg"
+  },
+  {
+    "component": "Android",
+    "name": "Android SDK 35 ext15",
+    "file": "platform-35-ext15_r01.zip",
+    "url": "https://dl.google.com/android/repository/platform-35-ext15_r01.zip",
+    "algorithm": "SHA1",
+    "hash": "CE757091F933B7AC646BF197CE8957CC73B95614",
+    "target": "android-sdk/platforms",
+    "archive": true,
+    "probe": "android-35-ext15/android.jar"
+  },
+  {
+    "component": "Android",
+    "name": "Android Build Tools 35.0.0",
+    "file": "build-tools_r35_windows.zip",
+    "url": "https://dl.google.com/android/repository/build-tools_r35_windows.zip",
+    "algorithm": "SHA1",
+    "hash": "AF059BB67CF7786F45EE0DB85E2D24985DF1B4B6",
+    "target": "android-sdk/build-tools",
+    "archive": true,
+    "probe": "android-15/aapt2.exe"
+  },
+  {
+    "component": "Android",
+    "name": "ZXing Core 3.5.4",
+    "file": "core-3.5.4.jar",
+    "url": "https://repo.maven.apache.org/maven2/com/google/zxing/core/3.5.4/core-3.5.4.jar",
+    "algorithm": "SHA256",
+    "hash": "71DE5D89341B5FCF5DD89DA7F44E84D825D0E084CDF3EC77C9ABE26B0F0CEB13",
+    "target": "zxing/core-3.5.4.jar"
+  },
+  {
+    "component": "Android",
+    "name": "ZXing license",
+    "file": "zxing-3.5.4-LICENSE",
+    "url": "https://raw.githubusercontent.com/zxing/zxing/zxing-3.5.4/LICENSE",
+    "algorithm": "SHA256",
+    "hash": "3F62881F0566227A24B12E5A754CC79F39AAA94883038E95C94812E1F50AF42F",
+    "target": "zxing/LICENSE"
+  },
+  {
+    "component": "Android",
+    "name": "Android Platform-Tools 37.0.4",
+    "file": "platform-tools_r37.0.4-win.zip",
+    "url": "https://dl.google.com/android/repository/platform-tools_r37.0.4-win.zip",
+    "algorithm": "SHA1",
+    "hash": "1F41BF0A29E264E62226A9800C7E5B7C0F2B39E8",
+    "target": "android-sdk",
+    "archive": true,
+    "probe": "platform-tools/adb.exe"
+  },
+  {
+    "component": "Media",
+    "name": "Ruffle 0.8.0",
+    "file": "ruffle-0.8.0.tgz",
+    "url": "https://registry.npmjs.org/@ruffle-rs/ruffle/-/ruffle-0.8.0.tgz",
+    "algorithm": "SHA512",
+    "hash": "CCDDE2D471634AB1F4561754973D1CE45776695A98CF8A604385259A6789FC6742708760225E2E58E74FC06F8BA14FF826EB8D0273DE723B682DB8224934420B",
+    "target": "ruffle",
+    "archive": true,
+    "probe": "package/ruffle.js"
+  },
+  {
+    "component": "Media",
+    "name": "FFmpeg 9.1 LGPL",
+    "file": "ffmpeg-n9.1-16-gc287508b84-win64-lgpl-9.1.zip",
+    "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-09-12-43/ffmpeg-n9.1-16-gc287508b84-win64-lgpl-9.1.zip",
+    "algorithm": "SHA256",
+    "hash": "F3B13075FE36650A7C82BCE4CA5A2C7F96CB1932DC84F149A89FFE16BBD5F7B9",
+    "target": "ffmpeg9",
+    "archive": true,
+    "folder": "ffmpeg-n9.1-16-gc287508b84-win64-lgpl-9.1",
+    "probe": "bin/ffmpeg.exe"
+  }
+]

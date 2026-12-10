@@ -1,0 +1,258 @@
+<Window x:Class="UniversalDisplay.Host.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Universal Display" Width="1230" Height="820" MinWidth="1000" MinHeight="660"
+        Style="{StaticResource {x:Type Window}}"
+        WindowStartupLocation="CenterScreen" Closing="WindowClosing">
+  <Grid x:Name="Page" Margin="24,18,24,16">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="58" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="28" />
+    </Grid.RowDefinitions>
+    <DockPanel VerticalAlignment="Top">
+      <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+        <Button Content="RU / EN" Width="78" Click="ToggleLanguage" Margin="0,0,8,0" />
+        <Button Content="{DynamicResource ThemeLabel}" Width="76" Click="ToggleTheme" Margin="0,0,8,0" />
+        <Button Content="{DynamicResource TrayLabel}" MinWidth="76" Click="ToTray" />
+      </StackPanel>
+      <StackPanel Orientation="Horizontal">
+        <Border Width="38" Height="34" CornerRadius="8" Background="{DynamicResource ActiveBrush}" Margin="0,0,12,0">
+          <Grid Margin="7,6">
+            <Border CornerRadius="2" Height="15" Width="21" VerticalAlignment="Top"
+                    BorderBrush="{DynamicResource AccentBrush}" BorderThickness="2" />
+            <Border Width="12" Height="2" VerticalAlignment="Bottom" Background="{DynamicResource AccentBrush}" />
+          </Grid>
+        </Border>
+        <TextBlock Text="Universal Display" FontSize="26" FontWeight="SemiBold" VerticalAlignment="Center" />
+      </StackPanel>
+    </DockPanel>
+
+    <Grid Grid.Row="1">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="278" />
+        <ColumnDefinition Width="18" />
+        <ColumnDefinition Width="*" />
+      </Grid.ColumnDefinitions>
+      <Border Background="{DynamicResource CardBrush}" BorderThickness="1" BorderBrush="{DynamicResource BorderBrush}"
+              CornerRadius="12" Padding="15">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <DockPanel Margin="0,0,0,13">
+            <Button Content="{DynamicResource ConnectLabel}" Click="OpenConnection" Style="{StaticResource PrimaryButton}"
+                    DockPanel.Dock="Right" MinWidth="92" />
+            <TextBlock Text="{DynamicResource DevicesLabel}" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="17" />
+          </DockPanel>
+          <Border x:Name="ApprovalPanel" Visibility="Collapsed" Grid.Row="1" Padding="11" Margin="0,0,0,12"
+                  CornerRadius="8" Background="{DynamicResource ActiveBrush}">
+            <StackPanel>
+              <TextBlock Text="{DynamicResource PendingLabel}" FontWeight="SemiBold" />
+              <TextBlock x:Name="ApprovalDescription" TextWrapping="Wrap" Margin="0,4,0,8" />
+              <WrapPanel>
+                <Button Content="{DynamicResource ApproveLabel}" Click="Approve" Margin="0,0,6,0" />
+                <Button Content="{DynamicResource DenyLabel}" Click="Deny" />
+              </WrapPanel>
+            </StackPanel>
+          </Border>
+          <ListBox x:Name="DeviceList" Grid.Row="2" SelectionChanged="DeviceSelectionChanged"
+                   AutomationProperties.Name="{DynamicResource DevicesLabel}">
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <StackPanel>
+                  <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="15" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Text="{Binding Detail}" Style="{StaticResource MutedText}" Margin="0,3,0,0" FontSize="12" />
+                </StackPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <Button x:Name="RevokeButton" Grid.Row="3" Content="{DynamicResource RevokeLabel}" Click="Revoke" IsEnabled="False"
+                  HorizontalAlignment="Stretch" Margin="0,12,0,0" />
+        </Grid>
+      </Border>
+
+      <Grid Grid.Column="2">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="62" />
+          <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <StackPanel>
+          <TextBlock x:Name="DeviceTitle" Text="{DynamicResource NoDevice}" FontSize="22" FontWeight="SemiBold"
+                     TextTrimming="CharacterEllipsis" />
+          <TextBlock x:Name="DeviceSummary" Style="{StaticResource MutedText}" Margin="0,5,0,0" />
+        </StackPanel>
+        <TabControl Grid.Row="1" x:Name="Workspace">
+          <TabItem Header="{DynamicResource DisplayLabel}">
+            <Grid Margin="14">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="*" MinHeight="120" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <Border Background="#080B10" CornerRadius="8" ClipToBounds="True" AllowDrop="True"
+                      DragOver="MediaDragOver" Drop="MediaDrop">
+                <Grid>
+                  <Image x:Name="Preview" Stretch="Uniform" RenderOptions.BitmapScalingMode="LowQuality"
+                         MouseMove="SourceMouseMove" MouseLeftButtonDown="SourceMouseDown"
+                         MouseLeftButtonUp="SourceMouseUp" />
+                  <TextBlock x:Name="PreviewPlaceholder" Foreground="#A6B6C7" VerticalAlignment="Center"
+                             HorizontalAlignment="Center" TextWrapping="Wrap" Margin="18" />
+                </Grid>
+              </Border>
+              <Grid x:Name="PlaybackPanel" Grid.Row="1" Margin="0,12,0,8">
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <WrapPanel>
+                  <Button Content="{DynamicResource BrowseLabel}" Style="{StaticResource PrimaryButton}"
+                          Click="BrowseMedia" Margin="0,0,7,5" />
+                  <Button x:Name="PauseButton" Content="{DynamicResource PauseLabel}" Click="PauseOrResume" Margin="0,0,7,5" />
+                  <Button x:Name="NextButton" Content="{DynamicResource NextLabel}" Click="NextItem" Margin="0,0,7,5" />
+                  <Button x:Name="StopButton" Content="{DynamicResource StopLabel}" Click="ClearDisplay" Margin="0,0,7,5" />
+                  <CheckBox x:Name="RepeatBox" Content="{DynamicResource RepeatLabel}" Margin="4,0,0,5" Click="ControlsChanged" />
+                </WrapPanel>
+                <DockPanel Grid.Row="1" Margin="0,5,0,0">
+                  <TextBlock x:Name="PlaybackState" DockPanel.Dock="Right" Style="{StaticResource MutedText}" Margin="8,0,0,0" />
+                  <TextBlock x:Name="ActiveFile" TextTrimming="CharacterEllipsis" />
+                </DockPanel>
+                <DockPanel Grid.Row="2" Margin="0,9,0,0">
+                  <Slider x:Name="VolumeSlider" Minimum="0" Maximum="1" Width="110" DockPanel.Dock="Right"
+                          ValueChanged="VolumeChanged" AutomationProperties.Name="{DynamicResource VolumeLabel}" />
+                  <TextBlock Text="{DynamicResource VolumeLabel}" DockPanel.Dock="Right" Margin="0,0,7,0" />
+                  <ComboBox x:Name="AudioSourceBox" SelectedIndex="0" Width="155" DockPanel.Dock="Left"
+                            SelectionChanged="AudioSourceChanged" Margin="0,0,8,0"
+                            AutomationProperties.Name="{DynamicResource AudioSourceLabel}">
+                    <ComboBoxItem Tag="File" Content="{DynamicResource FileAudioLabel}" />
+                    <ComboBoxItem Tag="Application" Content="{DynamicResource AppAudioLabel}" />
+                    <ComboBoxItem Tag="System" Content="{DynamicResource SystemAudioLabel}" />
+                  </ComboBox>
+                  <CheckBox x:Name="AudioBox" Content="{DynamicResource AudioLabel}" Click="AudioChanged"
+                            ToolTipService.ShowOnDisabled="True" />
+                </DockPanel>
+              </Grid>
+              <Expander x:Name="OptionsPanel" Grid.Row="2" Header="{DynamicResource FitLabel}" Foreground="{DynamicResource TextBrush}">
+                <ScrollViewer MaxHeight="185" VerticalScrollBarVisibility="Auto">
+                  <StackPanel Margin="0,8,0,0">
+                    <WrapPanel x:Name="RasterOptions" ToolTipService.ShowOnDisabled="True">
+                      <StackPanel Margin="0,0,12,8">
+                        <TextBlock Text="{DynamicResource FitLabel}" Style="{StaticResource MutedText}" />
+                        <ComboBox x:Name="FitBox" Width="112" Margin="0,3,0,0" AutomationProperties.Name="{DynamicResource FitLabel}">
+                          <ComboBoxItem Content="{DynamicResource FitValue}" Tag="Fit" />
+                          <ComboBoxItem Content="{DynamicResource CropValue}" Tag="Crop" />
+                          <ComboBoxItem Content="{DynamicResource StretchValue}" Tag="Stretch" />
+                        </ComboBox>
+                      </StackPanel>
+                      <StackPanel Margin="0,0,12,8">
+                        <TextBlock Text="{DynamicResource RotationLabel}" Style="{StaticResource MutedText}" />
+                        <ComboBox x:Name="RotationBox" Width="75" Margin="0,3,0,0" AutomationProperties.Name="{DynamicResource RotationLabel}">
+                          <ComboBoxItem Content="0°" Tag="0" />
+                          <ComboBoxItem Content="90°" Tag="90" />
+                          <ComboBoxItem Content="180°" Tag="180" />
+                          <ComboBoxItem Content="270°" Tag="270" />
+                        </ComboBox>
+                      </StackPanel>
+                      <StackPanel Margin="0,0,12,8">
+                        <TextBlock Text="{DynamicResource ZoomLabel}" Style="{StaticResource MutedText}" />
+                        <TextBox x:Name="ZoomInput" Width="64" Margin="0,3,0,0" AutomationProperties.Name="{DynamicResource ZoomLabel}" />
+                      </StackPanel>
+                      <StackPanel Margin="0,0,12,8">
+                        <TextBlock Text="{DynamicResource OffsetLabel}" Style="{StaticResource MutedText}" />
+                        <StackPanel Orientation="Horizontal">
+                          <TextBox x:Name="OffsetXInput" Width="46" Margin="0,3,4,0" AutomationProperties.Name="X" />
+                          <TextBox x:Name="OffsetYInput" Width="46" Margin="0,3,0,0" AutomationProperties.Name="Y" />
+                        </StackPanel>
+                      </StackPanel>
+                      <StackPanel Margin="0,0,12,8">
+                        <TextBlock Text="{DynamicResource BackgroundLabel}" Style="{StaticResource MutedText}" />
+                        <TextBox x:Name="BackgroundInput" Width="91" Margin="0,3,0,0" AutomationProperties.Name="{DynamicResource BackgroundLabel}" />
+                      </StackPanel>
+                      <StackPanel Margin="0,0,12,8">
+                        <TextBlock Text="{DynamicResource OpacityLabel}" Style="{StaticResource MutedText}" />
+                        <TextBox x:Name="OpacityInput" Width="64" Margin="0,3,0,0" AutomationProperties.Name="{DynamicResource OpacityLabel}" />
+                      </StackPanel>
+                    </WrapPanel>
+                    <WrapPanel>
+                      <StackPanel Margin="0,0,12,8">
+                        <TextBlock Text="{DynamicResource FpsLabel}" Style="{StaticResource MutedText}" />
+                        <TextBox x:Name="FpsInput" Width="70" Margin="0,3,0,0" AutomationProperties.Name="{DynamicResource FpsLabel}" />
+                      </StackPanel>
+                      <StackPanel Margin="0,0,12,8">
+                        <TextBlock Text="{DynamicResource QualityLabel}" Style="{StaticResource MutedText}" />
+                        <TextBox x:Name="QualityInput" Width="96" Margin="0,3,0,0" AutomationProperties.Name="{DynamicResource QualityLabel}" />
+                      </StackPanel>
+                      <StackPanel Margin="0,0,12,8">
+                        <TextBlock Text="{DynamicResource SlideLabel}" Style="{StaticResource MutedText}" />
+                        <TextBox x:Name="SlideInput" Width="72" Margin="0,3,0,0" AutomationProperties.Name="{DynamicResource SlideLabel}" />
+                      </StackPanel>
+                      <StackPanel Margin="0,0,12,8">
+                        <TextBlock Text="{DynamicResource SpeedLabel}" Style="{StaticResource MutedText}" />
+                        <TextBox x:Name="SpeedInput" Width="76" Margin="0,3,0,0" AutomationProperties.Name="{DynamicResource SpeedLabel}" />
+                      </StackPanel>
+                      <CheckBox x:Name="RestoreBox" Content="{DynamicResource RestoreLabel}" Margin="0,14,10,0" />
+                      <Button Content="{DynamicResource ApplyLabel}" Click="ApplyProfile" Margin="0,8,0,0" />
+                    </WrapPanel>
+                  </StackPanel>
+                </ScrollViewer>
+              </Expander>
+            </Grid>
+          </TabItem>
+          <TabItem x:Name="CaptureTab" Header="{DynamicResource CaptureLabel}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+              <StackPanel Margin="16">
+                <DockPanel Margin="0,0,0,10">
+                  <Button Content="{DynamicResource RefreshSourcesLabel}" Click="RefreshCaptureButton" DockPanel.Dock="Right" Margin="8,0,0,0" />
+                  <Button Content="{DynamicResource StartApplicationLabel}" Click="LaunchApplication" DockPanel.Dock="Right" Margin="8,0,0,0" />
+                  <ComboBox x:Name="CaptureType" SelectedIndex="0" SelectionChanged="CaptureTypeChanged"
+                            VerticalContentAlignment="Center" AutomationProperties.Name="{DynamicResource CaptureLabel}">
+                    <ComboBoxItem Content="{DynamicResource WindowLabel}" />
+                    <ComboBoxItem Content="{DynamicResource MonitorLabel}" />
+                  </ComboBox>
+                </DockPanel>
+                <ComboBox x:Name="CaptureTargets" DisplayMemberPath="Title" Margin="0,0,0,16"
+                          AutomationProperties.Name="{DynamicResource CaptureTargetLabel}" />
+                <TextBlock Text="{DynamicResource CaptureRegionLabel}" Style="{StaticResource MutedText}" Margin="0,0,0,5" />
+                <WrapPanel Margin="0,0,0,13">
+                  <TextBlock Text="X" VerticalAlignment="Center" Margin="0,0,4,0" />
+                  <TextBox x:Name="CaptureX" Text="0" Width="54" Margin="0,0,8,0" AutomationProperties.Name="X %" />
+                  <TextBlock Text="Y" VerticalAlignment="Center" Margin="0,0,4,0" />
+                  <TextBox x:Name="CaptureY" Text="0" Width="54" Margin="0,0,8,0" AutomationProperties.Name="Y %" />
+                  <TextBlock Text="W" VerticalAlignment="Center" Margin="0,0,4,0" />
+                  <TextBox x:Name="CaptureW" Text="100" Width="54" Margin="0,0,8,0" AutomationProperties.Name="Width %" />
+                  <TextBlock Text="H" VerticalAlignment="Center" Margin="0,0,4,0" />
+                  <TextBox x:Name="CaptureH" Text="100" Width="54" Margin="0,0,12,0" AutomationProperties.Name="Height %" />
+                  <CheckBox x:Name="CaptureCursor" Content="{DynamicResource CursorLabel}" IsChecked="True" />
+                </WrapPanel>
+                <Button x:Name="StartCaptureButton" Content="{DynamicResource StartCaptureLabel}" Click="StartCapture"
+                        HorizontalAlignment="Left" Style="{StaticResource PrimaryButton}" />
+                <TextBlock x:Name="CaptureStatus" Style="{StaticResource MutedText}" Margin="0,10,0,0" />
+              </StackPanel>
+            </ScrollViewer>
+          </TabItem>
+          <TabItem Header="{DynamicResource CapabilitiesLabel}">
+            <TextBox x:Name="CapabilitiesText" Margin="14" IsReadOnly="True" FontFamily="Cascadia Mono, Consolas"
+                     TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="{DynamicResource CapabilitiesLabel}" />
+          </TabItem>
+          <TabItem Header="{DynamicResource DiagnosticsLabel}">
+            <DockPanel Margin="14">
+              <Button Content="{DynamicResource ExportLabel}" DockPanel.Dock="Top" HorizontalAlignment="Left"
+                      Click="ExportReport" Margin="0,0,0,10" />
+              <TextBlock x:Name="Statistics" DockPanel.Dock="Top" Style="{StaticResource MutedText}" Margin="0,0,0,9" />
+              <TextBox x:Name="Journal" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                       AutomationProperties.Name="{DynamicResource DiagnosticsLabel}" />
+            </DockPanel>
+          </TabItem>
+        </TabControl>
+      </Grid>
+    </Grid>
+    <DockPanel Grid.Row="2" VerticalAlignment="Bottom">
+      <TextBlock DockPanel.Dock="Right" Text="0.1.0" Style="{StaticResource MutedText}" />
+      <TextBlock x:Name="StatusLine" Style="{StaticResource MutedText}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+    </DockPanel>
+  </Grid>
+</Window>

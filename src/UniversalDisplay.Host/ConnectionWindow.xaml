@@ -1,0 +1,58 @@
+<Window x:Class="UniversalDisplay.Host.ConnectionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource ConnectionsTitle}" Width="650" Height="465"
+        Style="{StaticResource {x:Type Window}}"
+        MinWidth="485" MinHeight="395" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Closed="OnClosed">
+  <Grid Margin="20">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <TabControl>
+      <TabItem Header="USB">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <StackPanel Margin="15">
+            <TextBlock Text="{DynamicResource UsbHint}" Style="{StaticResource MutedText}" Margin="0,0,0,12" />
+            <DockPanel Margin="0,0,0,8">
+              <Button Content="{DynamicResource SelectAdbLabel}" Click="ChooseAdb" DockPanel.Dock="Right" Margin="8,0,0,0" />
+              <TextBox x:Name="AdbPathInput" VerticalContentAlignment="Center" AutomationProperties.Name="ADB" />
+            </DockPanel>
+            <DockPanel Margin="0,0,0,13">
+              <Button x:Name="ScanButton" Content="{DynamicResource ScanLabel}" Click="ScanUsb" DockPanel.Dock="Right" Margin="8,0,0,0" />
+              <ComboBox x:Name="UsbDevices" VerticalContentAlignment="Center" AutomationProperties.Name="{DynamicResource DevicesLabel}" />
+            </DockPanel>
+            <WrapPanel>
+              <Button x:Name="InstallButton" Content="{DynamicResource InstallLabel}" Click="InstallApk" Margin="0,0,8,7" />
+              <Button x:Name="SendButton" Content="{DynamicResource UsbInviteLabel}" Click="SendUsbInvite"
+                      Style="{StaticResource PrimaryButton}" Margin="0,0,0,7" />
+            </WrapPanel>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+      <TabItem Header="Wi-Fi">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="15">
+          <TextBlock Text="{DynamicResource WifiHint}" Style="{StaticResource MutedText}" Margin="0,0,0,12" />
+          <DockPanel Margin="0,0,0,12">
+            <Button Content="{DynamicResource NewInviteLabel}" Click="GenerateWifiInvite"
+                    Style="{StaticResource PrimaryButton}" DockPanel.Dock="Right" Margin="8,0,0,0" />
+            <ComboBox x:Name="Addresses" VerticalContentAlignment="Center" AutomationProperties.Name="IPv4" />
+          </DockPanel>
+          <DockPanel Margin="0,0,0,13">
+            <Button x:Name="CopyButton" Content="{DynamicResource CopyLabel}" Click="CopyInvitation"
+                    IsEnabled="False" DockPanel.Dock="Right" Margin="8,0,0,0" />
+            <TextBox x:Name="WifiInvitation" IsReadOnly="True" TextWrapping="Wrap" FontFamily="Cascadia Mono, Consolas"
+                     AutomationProperties.Name="{DynamicResource NewInviteLabel}" />
+          </DockPanel>
+          <Image x:Name="InviteQr" Width="220" Height="220" HorizontalAlignment="Left"
+                 Visibility="Collapsed" Stretch="Uniform" RenderOptions.BitmapScalingMode="NearestNeighbor"
+                 AutomationProperties.Name="Wi-Fi QR" Margin="0,0,0,10" />
+          <Button Content="{DynamicResource DisableWifiLabel}" HorizontalAlignment="Left" Click="DisableListener" />
+        </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+    </TabControl>
+    <TextBlock x:Name="ConnectionStatus" Grid.Row="1" Style="{StaticResource MutedText}" Margin="0,10,0,0" />
+  </Grid>
+</Window>
