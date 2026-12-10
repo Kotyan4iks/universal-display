@@ -9,7 +9,7 @@ See [[Release History]] for artifact and tagging criteria.
 
 ```mermaid
 flowchart LR
-  s0["0. Research and preparation"]:::blocked
+  s0["0. Research and preparation"]:::verified
   s1["1. Connection"]:::testing
   s2["2. Static images"]:::testing
   s3["3. Animation and SWF"]:::testing
@@ -59,13 +59,13 @@ An arrow points from a prerequisite to the module that uses it.
 flowchart TB
   m_core["Core"]:::blocked
   m_protocol["Protocol"]:::verified
-  m_device_discovery["Device Discovery"]:::active
+  m_device_discovery["Device Discovery"]:::testing
   m_device_capabilities["Device Capabilities"]:::testing
   m_device_registry["Device Registry"]:::verified
   m_device_profiles["Device Profiles"]:::active
   m_session_manager["Session Manager"]:::verified
   m_transport_manager["Transport Manager"]:::testing
-  m_usb["USB Transport"]:::active
+  m_usb["USB Transport"]:::testing
   m_wifi["Wi-Fi Transport"]:::testing
   m_bluetooth["Bluetooth Transport"]:::pending
   m_content_manager["Content Manager"]:::testing
@@ -162,13 +162,13 @@ flowchart TB
 | --- | --- | --- |
 | [[03 Modules/Core]] | Blocked | — |
 | [[03 Modules/Protocol]] | Verified | [[03 Modules/Core]] |
-| [[03 Modules/Device Discovery]] | In progress | [[03 Modules/Transport Manager]] |
+| [[03 Modules/Device Discovery]] | Testing | [[03 Modules/Transport Manager]] |
 | [[03 Modules/Device Capabilities]] | Testing | [[03 Modules/Protocol]] |
 | [[03 Modules/Device Registry]] | Verified | [[03 Modules/Device Capabilities]], [[03 Modules/Security]] |
 | [[03 Modules/Device Profiles]] | In progress | [[03 Modules/Device Registry]] |
 | [[03 Modules/Session Manager]] | Verified | [[03 Modules/Protocol]], [[03 Modules/Security]], [[03 Modules/Permissions]], [[03 Modules/Device Profiles]], [[03 Modules/Transport Manager]] |
 | [[03 Modules/Transport Manager]] | Testing | [[03 Modules/Protocol]] |
-| [[03 Modules/USB Transport]] | In progress | [[03 Modules/Transport Manager]] |
+| [[03 Modules/USB Transport]] | Testing | [[03 Modules/Transport Manager]] |
 | [[03 Modules/Wi-Fi Transport]] | Testing | [[03 Modules/Transport Manager]] |
 | [[03 Modules/Bluetooth Transport]] | Not started | [[03 Modules/Transport Manager]] |
 | [[03 Modules/Content Manager]] | Testing | [[03 Modules/Session Manager]] |
@@ -199,12 +199,12 @@ flowchart TB
 
 ### 0. Research and preparation
 
-**Blocked**
+**Verified**
 
 | Task | State | Modules | Result or next check | Evidence and defects |
 | --- | --- | --- | --- | --- |
 | R00-01 Inventory development tools and initialize Git | Verified | [[03 Modules/Core]], [[03 Modules/Diagnostics]] | Windows tools, pinned project-local SDKs, CPU, GPU, and local Git were observed. | [[15 Build and Deployment/Development Environment]], [[09 Testing/Foundation Evidence]], [[07 Bugs/UD-002 .NET runtime without SDK]] |
-| R00-02 Inspect first physical device | Blocked | [[03 Modules/USB Transport]], [[03 Modules/Device Capabilities]] | ADB reports no authorized device. Model, installed OS, ABIs and display modes remain unobserved. | [[07 Bugs/UD-001 No authorized ADB device]] |
+| R00-02 Inspect first physical device | Verified | [[03 Modules/USB Transport]], [[03 Modules/Device Capabilities]] | The approved Redmi 5A reported Android 7.1.2, API 25, 720 × 1280 and ARM32/ARM64 ABIs. | [[07 Bugs/UD-001 No authorized ADB device]], [[09 Testing/Redmi 5A USB Acceptance]] |
 | R00-03 Document technology choices, boundaries and compatibility references | Verified | [[03 Modules/Core]], [[03 Modules/Protocol]], [[03 Modules/Security]] | Documented the WPF/Java split and transport, renderer, capture and driver decisions. | [[02 Architecture/Architecture]], [[13 Research/Transport and discovery]], [[13 Research/SWF rendering]], [[13 Research/Windows capture and virtual displays]], [[13 Research/Audio and codecs]] |
 | R00-04 Generate Obsidian roadmap and Russian progress panel | Verified | [[03 Modules/Diagnostics]] | Generation and consistency checks exited 0 with 11 stages, 34 modules, 41 work items and 24 acceptance cases. | [[09 Testing/Foundation Evidence]] |
 
@@ -215,8 +215,8 @@ flowchart TB
 | Task | State | Modules | Result or next check | Evidence and defects |
 | --- | --- | --- | --- | --- |
 | R01-01 Host application and Windows device controls | Verified | [[03 Modules/Core]], [[03 Modules/Windows UI]] | The extracted self-contained WPF Host launched twice and preserved its identity; Russian, English and themes switched. | [[09 Testing/Foundation Evidence]], [[20 Release History/Release History]] |
-| R01-02 Installable API 24 Android thin client | Verified | [[03 Modules/Android Client]] | Built and validated the development APK for Android API 24+, v2/v3, with no native libraries. Device installation remains open. | [[09 Testing/Acceptance Procedure]], [[09 Testing/Foundation Evidence]], [[20 Release History/Release History]], [[07 Bugs/UD-001 No authorized ADB device]] |
-| R01-03 ADB USB discovery, diagnosis, and reverse tunnel | Implemented | [[03 Modules/Device Discovery]], [[03 Modules/Transport Manager]], [[03 Modules/USB Transport]] | ADB scan, APK install command, reverse mappings, and recovery implemented. No authorized phone appeared in the inventory. | [[13 Research/Transport and discovery]], [[07 Bugs/UD-001 No authorized ADB device]], [[09 Testing/Foundation Evidence]] |
+| R01-02 Installable API 24 Android thin client | Verified | [[03 Modules/Android Client]] | The signed development APK passes build checks. MIUI on the tested Redmi 5A blocked its USB installation. | [[09 Testing/Acceptance Procedure]], [[09 Testing/Foundation Evidence]], [[20 Release History/Release History]], [[09 Testing/Redmi 5A USB Acceptance]], [[07 Bugs/UD-001 No authorized ADB device]], [[07 Bugs/UD-007 Redmi 5A USB install restriction]] |
+| R01-03 ADB USB discovery, diagnosis, and reverse tunnel | Testing | [[03 Modules/Device Discovery]], [[03 Modules/Transport Manager]], [[03 Modules/USB Transport]] | The Redmi 5A exchanged bytes both ways over ADB reverse. Application pairing awaits installation. | [[13 Research/Transport and discovery]], [[07 Bugs/UD-001 No authorized ADB device]], [[09 Testing/Foundation Evidence]], [[09 Testing/Redmi 5A USB Acceptance]], [[07 Bugs/UD-007 Redmi 5A USB install restriction]] |
 | R01-04 Direct IPv4 Wi-Fi connection without internet | Testing | [[03 Modules/Wi-Fi Transport]], [[03 Modules/Transport Manager]] | Direct IPv4 and offline QR implemented. TLS listener and QR round trip exercised locally; LAN device test is open. | [[13 Research/Transport and discovery]], [[09 Testing/Foundation Evidence]] |
 | R01-05 Version, TLS, invitations, explicit approval and trust | Verified | [[03 Modules/Protocol]], [[03 Modules/Security]], [[03 Modules/Device Registry]], [[03 Modules/Permissions]], [[03 Modules/Session Manager]] | Real .NET and Java TLS covered rejected pins, approval, canceled pairing, trust, resume and revocation. | [[09 Testing/Foundation Evidence]], [[07 Bugs/UD-003 Schannel server key]], [[07 Bugs/UD-004 Pairing request outlives client]] |
 | R01-06 Collect device capabilities and show them on the PC | Testing | [[03 Modules/Device Capabilities]], [[03 Modules/Windows UI]], [[03 Modules/Android Client]] | Android collects capabilities using platform APIs. Java interop sent fixture reports to the real Host; actual device readings are pending. | [[07 Bugs/UD-001 No authorized ADB device]], [[09 Testing/Foundation Evidence]] |
@@ -312,7 +312,7 @@ flowchart TB
 | Task | State | Modules | Result or next check | Evidence and defects |
 | --- | --- | --- | --- | --- |
 | R10-01 Profile throughput, latency, memory, thermals and recovery | Blocked | [[03 Modules/Diagnostics]], [[03 Modules/Video Encoder]], [[03 Modules/Video Decoder]], [[03 Modules/USB Transport]], [[03 Modules/Wi-Fi Transport]] | Representative hardware and a feature-complete path are needed for measured results. Redmi 5 inventory is empty. | [[07 Bugs/UD-001 No authorized ADB device]], [[10 Performance/Performance Plan]] |
-| R10-02 Package Windows and Android, verify install and uninstall | Testing | [[03 Modules/Windows UI]], [[03 Modules/Android Client]], [[03 Modules/Virtual Display Driver]] | The Windows archive and Android APK were built, inspected and checksummed. Android installation and complete uninstall acceptance remain open. | [[20 Release History/Release History]], [[15 Build and Deployment/Build Attempts]], [[07 Bugs/UD-006 Windows publish recovery]] |
+| R10-02 Package Windows and Android, verify install and uninstall | Testing | [[03 Modules/Windows UI]], [[03 Modules/Android Client]], [[03 Modules/Virtual Display Driver]] | Both packages were built and inspected. MIUI rejected USB installation on the authorized test phone. | [[20 Release History/Release History]], [[15 Build and Deployment/Build Attempts]], [[09 Testing/Redmi 5A USB Acceptance]], [[07 Bugs/UD-006 Windows publish recovery]], [[07 Bugs/UD-007 Redmi 5A USB install restriction]] |
 | R10-03 Complete acceptance, documentation, and stable build | Blocked | [[03 Modules/Core]], [[03 Modules/Diagnostics]] | Hardware, installer lifecycle and release gates are open. Stable build is unset. | [[09 Testing/Acceptance Procedure]], [[20 Release History/Release History]], [[07 Bugs/UD-001 No authorized ADB device]], [[16 Known Limitations/Known Limitations]] |
 
 ## Defects and blockers
@@ -326,26 +326,27 @@ flowchart TB
 | [[07 Bugs/UD-004 Pairing request outlives client\|UD-004]] | Pairing request outlives client | [[03 Modules/Session Manager]], [[03 Modules/Android Client]] | The aborted-pairing regression passed after resuming trusted targets only and canceling a disconnected prompt. |
 | [[07 Bugs/UD-005 Flash timing and control\|UD-005]] | Flash timing and control | [[03 Modules/SWF Runtime]], [[03 Modules/Animation Renderer]] | The offscreen fixture passed after switching control transport and bounding the non-repeat clock. |
 | [[07 Bugs/UD-006 Windows publish recovery\|UD-006]] | Windows publish recovery | [[03 Modules/Core]], [[03 Modules/Windows UI]] | The staged self-contained ZIP passed content inspection and ran after extraction. |
+| [[07 Bugs/UD-007 Redmi 5A USB install restriction\|UD-007]] | Redmi 5A USB install restriction | [[03 Modules/USB Transport]], [[03 Modules/Android Client]] | The Redmi 5A passed a bidirectional USB probe. MIUI rejected installation in both ADB transfer modes. |
 
 ## Acceptance results
 
 | Case | Scenario | State | Observation | Evidence |
 | --- | --- | --- | --- | --- |
-| 01 | Connect Redmi 5 over USB | Blocked | ADB on both installations listed no phone. USB imaging remains pending. | [[07 Bugs/UD-001 No authorized ADB device]], [[09 Testing/Foundation Evidence]] |
-| 02 | Automatically read device capabilities | Blocked | The Java interop reported capabilities. Actual Redmi 5 properties require an authorized device. | [[07 Bugs/UD-001 No authorized ADB device]], [[09 Testing/Foundation Evidence]] |
-| 03 | Show actual capabilities in Windows | Blocked | The Host capability panel exists. A physical report has not arrived. | [[07 Bugs/UD-001 No authorized ADB device]], [[09 Testing/Foundation Evidence]] |
-| 04 | Show a PC-selected image | Blocked | JPEG/PNG framing and image rendering passed. No phone was available to verify presentation. | [[07 Bugs/UD-001 No authorized ADB device]], [[09 Testing/Foundation Evidence]] |
-| 05 | Change the image exclusively on the PC | Blocked | Change and clear passed between real local peers. Confirm the same actions on Android hardware. | [[07 Bugs/UD-001 No authorized ADB device]], [[09 Testing/Foundation Evidence]] |
+| 01 | Connect Redmi 5 over USB | Blocked | The approved Redmi 5A was authorized and its bidirectional USB probe passed. The original Redmi 5 and in-app USB pairing remain pending. | [[07 Bugs/UD-001 No authorized ADB device]], [[09 Testing/Foundation Evidence]], [[09 Testing/Redmi 5A USB Acceptance]] |
+| 02 | Automatically read device capabilities | Blocked | The Java interop reported capabilities. Actual Redmi 5 properties require an authorized device. | [[07 Bugs/UD-001 No authorized ADB device]], [[09 Testing/Foundation Evidence]], [[09 Testing/Redmi 5A USB Acceptance]] |
+| 03 | Show actual capabilities in Windows | Blocked | The Host capability panel exists. A physical report has not arrived. | [[07 Bugs/UD-001 No authorized ADB device]], [[09 Testing/Foundation Evidence]], [[09 Testing/Redmi 5A USB Acceptance]] |
+| 04 | Show a PC-selected image | Blocked | JPEG/PNG framing and image rendering passed. No phone was available to verify presentation. | [[07 Bugs/UD-001 No authorized ADB device]], [[09 Testing/Foundation Evidence]], [[09 Testing/Redmi 5A USB Acceptance]] |
+| 05 | Change the image exclusively on the PC | Blocked | Change and clear passed between real local peers. Confirm the same actions on Android hardware. | [[07 Bugs/UD-001 No authorized ADB device]], [[09 Testing/Foundation Evidence]], [[09 Testing/Redmi 5A USB Acceptance]] |
 | 06 | Play a GIF | Testing | GIF playback controls passed the Host fixture. Android presentation remains open. | [[09 Testing/Foundation Evidence]] |
 | 07 | Play an SWF | Testing | FWS and CWS rendered offscreen in host tests. Android presentation remains open. | [[09 Testing/Foundation Evidence]] |
 | 08 | Loop SWF continuously | Testing | At least two SWF loop boundaries were observed. Sustained playback on Android remains open. | [[09 Testing/Foundation Evidence]] |
 | 09 | Play an interactive SWF | Testing | An actual AVM1 button reacted to PC pointer input. Further titles and physical presentation remain open. | [[09 Testing/Foundation Evidence]] |
 | 10 | Play video | Testing | MP4 with AAC produced moving frames and PCM in tests. Seeking and physical playback are open. | [[09 Testing/Foundation Evidence]] |
-| 11 | Enable and disable sound | Testing | Independent audio grants and reset passed in two sessions, including PCM in the Java fixture. Actual speaker output is pending. | [[09 Testing/Foundation Evidence]] |
+| 11 | Enable and disable sound | Testing | Local Windows and Java PCM tests passed. On-device listening awaits successful APK installation. | [[09 Testing/Foundation Evidence]], [[09 Testing/Redmi 5A USB Acceptance]] |
 | 12 | Stream a selected Windows application | Testing | The selected HWND produced JPEG while resizing and after minimize/restore. Physical presentation is pending. | [[09 Testing/Foundation Evidence]] |
 | 13 | Continue using the primary monitor independently | Testing | Flash runs offscreen and a covered fixture kept rendering. Primary monitor use alongside a physical client is pending. | [[09 Testing/Foundation Evidence]] |
 | 14 | Connect over Wi-Fi | Blocked | An offline invitation QR and direct IPv4 listener were tested locally. Direct Wi-Fi on a separate device is pending. | [[07 Bugs/UD-001 No authorized ADB device]], [[09 Testing/Foundation Evidence]] |
-| 15 | Restore connection | Blocked | Trusted reconnect and frame replay passed on loopback. Cable and radio recovery requires Android hardware. | [[07 Bugs/UD-001 No authorized ADB device]], [[09 Testing/Foundation Evidence]] |
+| 15 | Restore connection | Blocked | Trusted reconnect and frame replay passed on loopback. Cable and radio recovery requires Android hardware. | [[07 Bugs/UD-001 No authorized ADB device]], [[09 Testing/Foundation Evidence]], [[09 Testing/Redmi 5A USB Acceptance]] |
 | 16 | Use multiple devices concurrently | Blocked | Two independent local sessions passed. Two physical devices have not been attached. | [[07 Bugs/UD-001 No authorized ADB device]], [[09 Testing/Foundation Evidence]] |
 | 17 | Create a genuine virtual monitor | Blocked | Requires a signed IddCx package and authorized driver installation. | [[16 Known Limitations/Known Limitations]] |
 | 18 | Use a different Android device with unchanged source | Blocked | Requires a second Android model and the same APK. | [[07 Bugs/UD-001 No authorized ADB device]] |
