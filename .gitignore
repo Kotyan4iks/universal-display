@@ -1,0 +1,13 @@
+.deps/
+.local/
+artifacts/
+**/bin/
+**/obj/
+**/build/
+**/.gradle/
+**/.obsidian/workspace*.json
+.superpowers/
+*.pfx
+*.jks
+*.keystore
+*.user
