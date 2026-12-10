@@ -10,10 +10,10 @@ Universal Display Host is the authority for device profiles, content, and permis
 | Android | Java, Android SDK, minimum API 24, no native Android dependencies in the initial client |
 | Protocol | Versioned framed messages over TLS 1.2 or newer. See [[Transport v1]]. |
 | USB | Android Debug Bridge reverse tunnel to the host loopback listener. AOA and tethering require device-specific measurements. |
-| Wi-Fi | Direct IP to an explicitly enabled interface. Discovery and possible WebRTC media remain transport extensions. |
+| Wi-Fi | Direct IPv4 to an explicitly enabled interface. The Host creates an offline QR invitation. Discovery and possible WebRTC media remain transport extensions. |
 | Device identity | Host certificate pin transmitted out of band. First connection requires a short-lived invite and host approval. A random independent credential identifies subsequent connections. |
 | Content | Host-side sources render to an output size. Static frames are sent on changes and reconnect. Motion producers share a latest-image interface with bounded buffering per connection. |
-| Audio | A separately gated PCM path serves initial experiments. An encoded and timestamped stream requires a protocol extension and latency measurements. |
+| Audio | FFmpeg video audio and opt-in WASAPI endpoint or process audio share a bounded stereo PCM transport. A timestamped and encoded stream requires a negotiated protocol extension and latency measurements. |
 | Windows expansion | WGC targets existing displays and windows. IddCx provides a separately signed PnP device for true extended mode. |
 
 ## Choices
