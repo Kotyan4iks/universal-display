@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Universal Display</string>
+    <string name="pc_display">PC display. Tap to show connection controls.</string>
+    <string name="add_invitation">Paste an invitation from the PC to pair.</string>
+    <string name="saved_connection">Reconnect to the paired PC, or enter a new invitation.</string>
+    <string name="invitation_hint">PC invitation</string>
+    <string name="invitation_ready">Invitation ready. Tap Connect to request approval on the PC.</string>
+    <string name="scan_invitation">Scan QR code</string>
+    <string name="scan_instructions">Point the camera at the invitation QR code on the PC.</string>
+    <string name="camera_permission_denied">Camera permission was declined. You can paste an invitation.</string>
+    <string name="camera_unavailable">The camera is unavailable. You can paste an invitation.</string>
+    <string name="connect">Connect</string>
+    <string name="reconnect">Reconnect</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="cancel">Cancel</string>
+    <string name="connecting">Connecting to the PC…</string>
+    <string name="approve_on_pc">Approve this device on the PC to finish pairing.</string>
+    <string name="waiting">Connected via %1$s. Waiting for the PC to send an image.</string>
+    <string name="waiting_unsaved">Connected via %1$s. This phone could not save the connection.</string>
+    <string name="presentation_controls">Tap the image or press Back to show connection controls.</string>
+    <string name="reconnecting">Connection lost. Reconnecting to the PC…</string>
+    <string name="disconnected">Disconnected.</string>
+    <string name="invalid_invitation">This invitation is invalid. Copy a new invitation from the PC.</string>
+    <string name="invitation_interrupted">Pairing was interrupted. Create a new invitation on the PC.</string>
+    <string name="invite_connection_lost">Pairing could not finish. Check USB or Wi-Fi and get a new invitation from the PC.</string>
+    <string name="tls_rejected">The PC’s secure connection could not be verified.</string>
+    <string name="invalid_host_data">The PC sent invalid display data. The connection was closed.</string>
+    <string name="pairing_declined">Pairing was declined on the PC.</string>
+    <string name="untrusted">This connection is no longer authorized. Get a new invitation from the PC.</string>
+    <string name="incompatible_host">The PC uses an incompatible protocol version.</string>
+    <string name="host_busy">The PC is busy. Get a new invitation when it is ready.</string>
+    <string name="pairing_invalid">The PC did not accept the invitation. Get a new invitation.</string>
+</resources>
